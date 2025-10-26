@@ -3,6 +3,25 @@
 ## 📋 Project Overview
 A production-ready Blue/Green deployment setup with automatic failover using Nginx upstreams. This implementation ensures zero downtime and zero failed client requests during service failures.
 
+## 🌐 Live Deployment
+This Blue/Green deployment is currently running on AWS EC2:
+
+**Public Endpoints:**
+- **Main Load Balancer**: http://54.226.216.74:8080/version
+- **Blue Service (Direct)**: http://54.226.216.74:8081/version
+- **Green Service (Direct)**: http://54.226.216.74:8082/version
+
+**Chaos Testing:**
+```bash
+# Induce errors on Blue
+curl -X POST "http://54.226.216.74:8081/chaos/start?mode=error"
+
+# Verify automatic failover
+curl "http://54.226.216.74:8080/version"
+
+# Stop chaos
+curl -X POST "http://54.226.216.74:8081/chaos/stop"
+
 ## 🚀 Quick Start
 
 ### Prerequisites
